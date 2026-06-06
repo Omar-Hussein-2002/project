@@ -31,7 +31,7 @@ class AOUEvaluationApp extends StatelessWidget {
   }
 }
 
-// --- حركة سريعة جداً وخاطفة لشاشة الدخول فقط ---
+
 Route _fastRoute(Widget page) {
   return PageRouteBuilder(
     pageBuilder: (context, animation, secondaryAnimation) => page,
@@ -72,7 +72,6 @@ class _LoginScreenState extends State<LoginScreen> {
           .signInWithEmailAndPassword(email: email, password: password);
 
       if (userCredential.user!.emailVerified) {
-        // انتقال سريع جداً
         Navigator.of(context).pushReplacement(_fastRoute(HomeScreen()));
       } else {
         _showError("Verify your email. Check your inbox.");
